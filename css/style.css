@@ -1784,7 +1784,7 @@ div {
 }
 
 .knowledge-section>img {
-    width: min(65%, 360px);
+    width: min(67%, 360px) !important;
 
     max-height: 650px;
 
@@ -1794,7 +1794,7 @@ div {
 
     border: 5px solid var(--text-muted);
 
-    justify-self: end;
+    justify-self: center !important;
 }
 
 .contact-section {
@@ -1807,7 +1807,7 @@ div {
     grid-template-columns:
         minmax(0, 1fr) minmax(300px, 0.7fr);
 
-    gap: 70px;
+    gap: 0;
 
     align-items: center;
 
@@ -2026,7 +2026,7 @@ div {
 
     border: 5px solid var(--border);
 
-    justify-self: end;
+    justify-self: center;
 }
 
 
@@ -2651,6 +2651,10 @@ div {
         gap: 60px;
     }
 
+    .contact-section {
+        gap: 70px;
+    }
+
     .knowledge-container,
     .contact-content {
         width: min(calc(100% - 48px), var(--container));
@@ -2658,8 +2662,7 @@ div {
         margin-inline: auto;
     }
 
-    .knowledge-section>img,
-    .contact-section>img {
+    .knowledge-section>img {
         justify-self: center;
 
         width: min(100%, 550px);
@@ -3196,7 +3199,7 @@ div {
 
         grid-template-columns: 1fr;
 
-        gap: 45px;
+        gap: 70px;
 
         padding: 90px 0;
     }
@@ -3220,17 +3223,6 @@ div {
     .contact-link {
         width: 100%;
     }
-
-    .contact-section>img {
-        width: calc(100% - 32px);
-
-        max-height: 500px;
-
-        border-radius: 35px;
-
-        justify-self: center;
-    }
-
 
     /* MODAL */
 
@@ -3396,8 +3388,7 @@ div {
         border-top: 1px solid var(--border);
     }
 
-    .knowledge-section>img,
-    .contact-section>img {
+    .knowledge-section>img {
         width: calc(100% - 24px);
     }
 

@@ -80,8 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return projects.find((p) => p.id === id);
     }
 
-    function atualizarTempoDeTrabalho() {
-        const durationEl = document.getElementById("calctempotrabalho");
+    function atualizarTempoDeTrabalho(durationEl) {
         if (!durationEl) return;
 
         const match = durationEl.dataset.startDate?.match(/^(\d{4})-(\d{2})$/);
@@ -91,8 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const startMonth = Number(match[2]);
         if (startMonth < 1 || startMonth > 12) return;
 
-        const dataFixaParaTeste = null; 
-        const now = dataFixaParaTeste ? new Date(`${dataFixaParaTeste}T09:00:00`) : new Date();
+        const now = new Date();
         const currentYear = now.getFullYear();
         const currentMonth = now.getMonth() + 1;
         const startMonthIndex = startYear * 12 + startMonth - 1;
@@ -107,7 +105,15 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const elapsedMonths = currentMonthIndex - startMonthIndex + 1;
+        const endMatch = durationEl.dataset.endDate?.match(/^(\d{4})-(\d{2})$/);
+        const endYear = endMatch ? Number(endMatch[1]) : currentYear;
+        const endMonth = endMatch ? Number(endMatch[2]) : currentMonth;
+        if (endMonth < 1 || endMonth > 12) return;
+
+        const endMonthIndex = endYear * 12 + endMonth - 1;
+        if (endMonthIndex < startMonthIndex) return;
+
+        const elapsedMonths = endMonthIndex - startMonthIndex + 1;
         const years = Math.floor(elapsedMonths / 12);
         const months = elapsedMonths % 12;
         const parts = [];
@@ -741,7 +747,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ---------------- Inicializacao ----------------------- */
-    atualizarTempoDeTrabalho();
+    atualizarTempoDeTrabalho(document.getElementById("calctempotrabalho"));
+    atualizarTempoDeTrabalho(document.getElementById("calctempoEstagio"));
     inicializarNavegacao();
     inicializarMenuMovel();
     inicializarBrilhoDoCursor();
